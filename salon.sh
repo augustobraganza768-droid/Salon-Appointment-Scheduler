@@ -14,7 +14,7 @@ do
     echo "$SERVICE_ID) $SERVICE_NAME"
   done
 
-  read -r SERVICE_ID_SELECTED || exit 0
+  read SERVICE_ID_SELECTED
 
   if [[ $SERVICE_ID_SELECTED =~ ^[0-9]+$ ]]
   then
@@ -30,7 +30,7 @@ do
 done
 
 echo -e "\nWhat's your phone number?"
-read -r CUSTOMER_PHONE || exit 0
+read CUSTOMER_PHONE
 
 PHONE_SQL=${CUSTOMER_PHONE//\'/\'\'}
 
@@ -39,7 +39,7 @@ CUSTOMER_NAME=$($PSQL "SELECT name FROM customers WHERE phone = '$PHONE_SQL'")
 if [[ -z $CUSTOMER_NAME ]]
 then
   echo -e "\nI don't have a record for that phone number, what's your name?"
-  read -r CUSTOMER_NAME || exit 0
+  read CUSTOMER_NAME
 
   NAME_SQL=${CUSTOMER_NAME//\'/\'\'}
 
@@ -49,7 +49,7 @@ fi
 CUSTOMER_ID=$($PSQL "SELECT customer_id FROM customers WHERE phone = '$PHONE_SQL'")
 
 echo -e "\nWhat time would you like your $SERVICE_NAME, $CUSTOMER_NAME?"
-read -r SERVICE_TIME || exit 0
+read SERVICE_TIME
 
 TIME_SQL=${SERVICE_TIME//\'/\'\'}
 
